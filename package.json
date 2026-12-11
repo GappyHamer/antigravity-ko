@@ -1,0 +1,44 @@
+{
+  "name": "antigravity-ko",
+  "version": "1.0.0",
+  "description": "Zero-asar-patch Korean UI localization daemon and CLI for Google Antigravity 2.0 & Antigravity IDE on Windows.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GappyHamer/antigravity-ko.git"
+  },
+  "homepage": "https://github.com/GappyHamer/antigravity-ko#readme",
+  "bugs": {
+    "url": "https://github.com/GappyHamer/antigravity-ko/issues"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "bin": {
+    "antigravity-ko": "./cli.mjs"
+  },
+  "scripts": {
+    "check": "node cli.mjs check",
+    "test": "node --disable-warning=ExperimentalWarning --test test/verify.test.mjs",
+    "install-ko": "node --disable-warning=ExperimentalWarning cli.mjs install --lang ko",
+    "uninstall-ko": "node --disable-warning=ExperimentalWarning cli.mjs uninstall",
+    "start": "node --disable-warning=ExperimentalWarning cli.mjs start",
+    "stop": "node --disable-warning=ExperimentalWarning cli.mjs stop",
+    "status": "node --disable-warning=ExperimentalWarning cli.mjs status",
+    "lang": "node --disable-warning=ExperimentalWarning cli.mjs lang",
+    "ai-lang": "node --disable-warning=ExperimentalWarning cli.mjs ai-lang",
+    "relaunch": "node --disable-warning=ExperimentalWarning cli.mjs relaunch",
+    "collect": "node --disable-warning=ExperimentalWarning cli.mjs collect"
+  },
+  "keywords": [
+    "antigravity",
+    "google-antigravity",
+    "antigravity-ide",
+    "korean",
+    "ko",
+    "i18n",
+    "localization",
+    "windows"
+  ]
+}

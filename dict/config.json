@@ -1,0 +1,9 @@
+{
+  "enabled": true,
+  "locale": "ko",
+  "channel": "auto",
+  "autoRelaunchCdp": true,
+  "enableCustomCss": true,
+  "collectUntranslated": false,
+  "syncAiOutputLang": false
+}

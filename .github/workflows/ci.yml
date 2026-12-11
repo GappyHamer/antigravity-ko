@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        node-version: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Self-check (syntax, JSON, zero binaries)
+        run: node cli.mjs check
+      - name: Run unit tests
+        run: npm test
+      - name: Validate PowerShell script syntax
+        shell: powershell
+        run: |
+          foreach ($f in @('install.ps1', 'apply.ps1', 'uninstall.ps1')) {
+            $errs = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path $f), [ref]$null, [ref]$errs)
+            if ($errs.Count -gt 0) {
+              Write-Error "Syntax errors in $f"
+              exit 1
+            }
+          }
+          Write-Host 'PowerShell syntax validation passed.'

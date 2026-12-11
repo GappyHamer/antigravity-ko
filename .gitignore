@@ -1,0 +1,6 @@
+.runtime/
+node_modules/
+dict/learned.ko.json
+*.log
+.DS_Store
+Thumbs.db
